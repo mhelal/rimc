@@ -135,3 +135,6 @@ EOFC
 
 
 
+datasets/raw_robotics/dscenekg/dscenekg.ttl
+datasets/**/*.ttl
+datasets/**/*.h5
