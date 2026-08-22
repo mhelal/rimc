@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+title: "RIMC: Faithful Benchmark of Knowledge-Graph Link Prediction for Robotics Knowledge Graphs"
+authors:
+  - family-names: "[FAMILY NAME]"
+    given-names: "[GIVEN NAME]"
+    affiliation: "[AFFILIATION]"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: "1.0.0"
+date-released: "2025-01-01"   # replace with release date
+license: MIT
+repository-code: "https://github.com/[USER]/[REPO]"
+preferred-citation:
+  type: article
+  title: "A Faithful Empirical Benchmark of Knowledge-Graph Link-Prediction Models for Robotics and Manufacturing Knowledge Graphs"
+  authors:
+    - family-names: "[FAMILY NAME]"
+      given-names: "[GIVEN NAME]"
+  journal: "Robotics: Integration, Manufacturing and Control (RIMC)"
+  year: 2025
+  # doi: "10.xxxx/xxxxx"

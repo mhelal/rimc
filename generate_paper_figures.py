@@ -23,6 +23,25 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# Word (and most Office versions) renders matplotlib SVG most reliably when text
+# is converted to vector paths rather than left as <text> elements referencing a
+# font that may be absent on the machine opening the document. 'path' trades
+# text-selectability for guaranteed correct appearance -- the right trade for a
+# figure destined for a submitted manuscript.
+matplotlib.rcParams["svg.fonttype"] = "path"
+
+# Formats written for every figure. RIMC accepts pdf, eps, ai, svg or wmf for
+# line/combination figures (its section 10); SVG is the one Word inserts natively.
+SAVE_FORMATS = ("pdf", "svg")
+
+
+def _save(fig, outdir, stem, formats=None):
+    """Write one figure in every requested vector format."""
+    for ext in (formats or SAVE_FORMATS):
+        fig.savefig(outdir / f"{stem}.{ext}", format=ext, bbox_inches="tight")
+    plt.close(fig)
+
+
 CANONICAL_NAMES = {
     "Tensor-CP": "TensorCP",
     "Tensor-Tucker": "TensorTucker",
@@ -129,9 +148,7 @@ def fig1_ranking_reversal(df, outdir):
     ax.set_title("Model ranking reverses on small, sparse robotics graphs")
     ax.legend(loc="upper left", framealpha=0.95)
     fig.tight_layout()
-    for ext in ("pdf", "svg"):
-        fig.savefig(outdir / f"fig1_ranking_reversal.{ext}")
-    plt.close(fig)
+    _save(fig, outdir, "fig1_ranking_reversal")
 
 
 def fig2_standard_heatmap(df, outdir):
@@ -153,9 +170,7 @@ def fig2_standard_heatmap(df, outdir):
     fig.colorbar(im, label="MRR")
     ax.set_title("Standard-benchmark MRR by model and dataset")
     fig.tight_layout()
-    fig.savefig(outdir / "fig2_standard_heatmap.pdf")
-    fig.savefig(outdir / "fig2_standard_heatmap.png")
-    plt.close(fig)
+    _save(fig, outdir, "fig2_standard_heatmap")
 
 
 def fig3_robotics_reconvergence(df, outdir):
@@ -169,9 +184,7 @@ def fig3_robotics_reconvergence(df, outdir):
     ax.set_xlabel("Robotics knowledge graph (increasing scale and per-relation density)")
     ax.set_title("Robotics ranking partially reconverges as graph scale increases")
     ax.legend(fontsize=8, ncol=2); fig.tight_layout()
-    fig.savefig(outdir / "fig3_robotics_scale_reconvergence.pdf")
-    fig.savefig(outdir / "fig3_robotics_scale_reconvergence.png")
-    plt.close(fig)
+    _save(fig, outdir, "fig3_robotics_scale_reconvergence")
 
 
 def fig4_accuracy_vs_faithfulness(outdir, xai_path):
@@ -195,9 +208,7 @@ def fig4_accuracy_vs_faithfulness(outdir, xai_path):
     ax.margins(x=0.18, y=0.12)
     _place_labels(ax, mrr, faith, models, fontsize=9)
     fig.tight_layout()
-    fig.savefig(outdir / "fig4_accuracy_vs_faithfulness.pdf")
-    fig.savefig(outdir / "fig4_accuracy_vs_faithfulness.png")
-    plt.close(fig)
+    _save(fig, outdir, "fig4_accuracy_vs_faithfulness")
 
 
 def fig5_nary_family(df, outdir):
@@ -222,9 +233,7 @@ def fig5_nary_family(df, outdir):
     fig.colorbar(im, label="MRR")
     ax.set_title("Hyper-relational and n-ary model family")
     fig.tight_layout()
-    fig.savefig(outdir / "fig5_nary_family.pdf")
-    fig.savefig(outdir / "fig5_nary_family.png")
-    plt.close(fig)
+    _save(fig, outdir, "fig5_nary_family")
 
 
 def fig6_cost_accuracy(df, outdir):
@@ -246,9 +255,7 @@ def fig6_cost_accuracy(df, outdir):
                   fontsize=7)
     ax.grid(alpha=0.25, zorder=0)
     fig.tight_layout()
-    fig.savefig(outdir / "fig6_cost_accuracy_frontier.pdf")
-    fig.savefig(outdir / "fig6_cost_accuracy_frontier.png")
-    plt.close(fig)
+    _save(fig, outdir, "fig6_cost_accuracy_frontier")
 
 
 def main():
@@ -256,13 +263,21 @@ def main():
     ap.add_argument("--results", default="all_results.csv")
     ap.add_argument("--xai-dir", default=".")
     ap.add_argument("--outdir", default="figures")
+    ap.add_argument("--formats", default="pdf,svg",
+                    help="comma-separated vector formats to write for every "
+                         "figure (e.g. 'svg' alone, or 'pdf,svg,eps'). SVG is "
+                         "the format Word inserts natively; PDF is best for "
+                         "LaTeX and for print-resolution proofs.")
     args = ap.parse_args()
     outdir = Path(args.outdir); outdir.mkdir(parents=True, exist_ok=True)
+    global SAVE_FORMATS
+    SAVE_FORMATS = tuple(f.strip() for f in args.formats.split(",") if f.strip())
+    print(f"[formats] writing: {', '.join(SAVE_FORMATS)}")
     df = load_results(args.results)
     fig1_ranking_reversal(df, outdir)
     fig2_standard_heatmap(df, outdir)
     fig3_robotics_reconvergence(df, outdir)
-    fig4_accuracy_vs_faithfulness(outdir, Path(args.xai_dir) / "xai_results/xai_driving_scene_sub.json")
+    fig4_accuracy_vs_faithfulness(outdir, Path(args.xai_dir) / "xai_driving_scene_sub.json")
     fig5_nary_family(df, outdir)
     fig6_cost_accuracy(df, outdir)
     print(f"Figures written to {outdir}/")

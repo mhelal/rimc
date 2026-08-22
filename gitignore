@@ -1,0 +1,48 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Backups from in-place patching (never commit) ----
+*.bak
+*.bak_*
+*.orig
+*.tmp
+
+# ---- Run artefacts ----
+log.txt
+*.log
+nohup.out
+checkpoints/
+*.pt
+*.ckpt
+results/
+figures/
+tables/
+xai_results/
+rimc_local/
+retrain_snapshots/
+
+# ---- Large raw data: fetched by datasets/robotics_data_prep.py, not committed ----
+# dscenekg.ttl alone is ~130 MB, well over GitHub's 100 MB hard limit.
+datasets/raw_robotics/
+datasets/processed/
+data/
+
+# ---- Secrets ----
+.env
+*.key
+secrets.*

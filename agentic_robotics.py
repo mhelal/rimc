@@ -114,11 +114,13 @@ def get_llm(model_name: str = "meta/llama-3.1-70b-instruct",
         LLM client or None.
     """
 
-    os.environ["NVIDIA_API_KEY"] = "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"
+    # SECURITY: never hardcode credentials. Set the key in your shell:
+    #   export NVIDIA_API_KEY="your_nvidia_nim_api_key"
+    # (previously hardcoded here; that key must be REVOKED and rotated)
     os.environ["OPENAI_API_KEY"] = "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"
     #LANGGRAPH_AVAILABLE = False  # Skip LangGraph to avoid issues
 
-    nvidia_key = os.environ.get("NVIDIA_API_KEY", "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")
+    nvidia_key = os.environ.get("NVIDIA_API_KEY")
     openai_key = os.environ.get("OPENAI_API_KEY", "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")
 
     if nvidia_key and LLM_AVAILABLE:

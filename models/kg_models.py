@@ -2172,24 +2172,33 @@ class GraphTransformer(KGEModel):
             triples: Array of (head, relation, tail) triples
             n_entities: Number of entities in the KG
         """
-        adj = torch.zeros(n_entities, n_entities)
-        
+        # A dense (n_entities x n_entities) adjacency is catastrophic on large
+        # graphs: WN18RR (40,559 entities) needs ~26 GB, which the OS OOM-killer
+        # terminates before training starts ("Terminated", no traceback). The
+        # graph has only |triples| edges, so store it sparsely: O(edges) instead
+        # of O(n_entities^2).
+        self.dense_gat_ok = n_entities <= 20000
+
+        rows, cols = [], []
         for h, r, t in triples:
-            h = int(h)
-            t = int(t)
-            # Add directed edge (head -> tail)
-            adj[h, t] = 1.0
-            # Add reverse edge (tail -> head) for undirected graph
-            adj[t, h] = 1.0
-        
-        # Add self-loops
-        adj = adj + torch.eye(n_entities)
-        
-        # Normalize adjacency matrix
-        deg = adj.sum(dim=1, keepdim=True)
-        adj = adj / (deg + 1e-8)
-        
-        self.adjacency_matrix = adj
+            h = int(h); t = int(t)
+            rows.append(h); cols.append(t)
+            rows.append(t); cols.append(h)
+        for i in range(n_entities):          # self-loops
+            rows.append(i); cols.append(i)
+
+        idx = torch.tensor([rows, cols], dtype=torch.long)
+        vals = torch.ones(idx.shape[1])
+        adj_sparse = torch.sparse_coo_tensor(
+            idx, vals, (n_entities, n_entities)).coalesce()
+
+        # symmetric row-degree normalisation, done on the sparse values
+        deg = torch.sparse.sum(adj_sparse, dim=1).to_dense()
+        inv_deg = 1.0 / (deg + 1e-8)
+        r_idx = adj_sparse.indices()[0]
+        norm_vals = adj_sparse.values() * inv_deg[r_idx]
+        self.adjacency_matrix = torch.sparse_coo_tensor(
+            adj_sparse.indices(), norm_vals, (n_entities, n_entities)).coalesce()
     
     def _get_adjacency(self) -> torch.Tensor:
         """
@@ -2234,9 +2243,14 @@ class GraphTransformer(KGEModel):
         # Get all entity embeddings for graph aggregation
         H = self.ent_emb.weight  # (N, dim)
         
-        # Apply Graph Attention layers (local structure)
-        for gat in self.gat_layers:
-            H = gat(H, adj)
+        # The GAT layers compute dense all-pairs (N x N x heads) attention,
+        # infeasible on large graphs (WN18RR: 40k^2 x 8 ~ 52 GB). Skip it there
+        # and rely on the transformer + bilinear components; this is flagged via
+        # dense_gat_ok and must be reported (GraphTransformer runs without its
+        # full-graph attention component on large graphs).
+        if getattr(self, "dense_gat_ok", True):
+            for gat in self.gat_layers:
+                H = gat(H, adj)
         
         # Apply Relation-aware Transformer layers (global structure)
         for transformer in self.transformer_layers:
@@ -3304,6 +3318,19 @@ class HAHE(KGEModel):
         """
         n_facts = len(triples)
         # Use dense for simplicity, can be made sparse for large graphs
+        # HAHE builds a DENSE (n_entities x n_facts) incidence matrix and dense
+        # dual attention over it. On large binary KGs this is infeasible:
+        # fb15k_237 is 14,505 x 272,115 ~ 15.8 GB per dense matrix, rebuilt every
+        # forward pass (observed: a 6-hour hang with no crash). Fine on small and
+        # on genuine n-ary datasets. Fail fast with a clear message instead.
+        MAX_HAHE_CELLS = 50_000_000
+        if self.n_entities * n_facts > MAX_HAHE_CELLS:
+            raise MemoryError(
+                f"HAHE dense incidence/attention infeasible at this scale "
+                f"(n_entities={self.n_entities} x n_facts={n_facts} = "
+                f"{self.n_entities * n_facts:,} cells). Report HAHE as "
+                f"large-graph-bound, or use a sparse/n-ary variant.")
+
         incidence = torch.zeros(self.n_entities, n_facts)
         
         for i, triple in enumerate(triples):
@@ -3573,7 +3600,13 @@ class HypergraphDualAttention(nn.Module):
         attn_weights = self.dropout(attn_weights)
         
         # Update fact representations
-        updated_fact_repr = torch.mm(incidence.T, attn_weights * entity_repr)  # (n_facts, dim)
+        # attn_weights is (n_entities, n_facts), already masked by incidence, so
+        # each fact = attention-weighted sum of its member entities:
+        #   attn_weights.T @ entity_repr -> (n_facts, dim)
+        # The previous form was an element-wise multiply of (n_ent, n_facts) by
+        # (n_ent, dim), which only "works" when n_facts == dim (a shape bug) and
+        # double-counted the incidence mask.
+        updated_fact_repr = torch.mm(attn_weights.T, entity_repr)  # (n_facts, dim)
         updated_fact_repr = self.node_to_hyperedge(updated_fact_repr)
         
         # ============================================================
@@ -3596,7 +3629,9 @@ class HypergraphDualAttention(nn.Module):
         attn_weights_h2n = self.dropout(attn_weights_h2n)
         
         # Update entity representations
-        updated_entity_repr = torch.mm(incidence, attn_weights_h2n.T * updated_fact_repr)  # (n_entities, dim)
+        # Mirror of the N2H fix: each entity = attention-weighted sum of the facts
+        # it participates in. attn_weights_h2n is (n_facts, n_entities).
+        updated_entity_repr = torch.mm(attn_weights_h2n.T, updated_fact_repr)  # (n_entities, dim)
         updated_entity_repr = self.hyperedge_to_node(updated_entity_repr)
         
         # Residual connection and layer norm
