@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# RIMC — Knowledge-Graph Link Prediction for Robotics
+# requirements.txt  (Python 3.12, CUDA GPU)
+#
+# Derived from the actual imports across the codebase (kg_models, trainer,
+# run_experiments, run_sweep, datasets, rl_kg_reasoner, agentic_robotics, etc.).
+#
+# INSTALL (recommended — a fresh, isolated env so a corrupted base can't recur):
+#   conda create -n rimc python=3.12 -y
+#   conda activate rimc
+#   pip install -r requirements.txt
+#
+# NOTE ON TORCH + CUDA: the plain `torch` below installs the default CUDA build
+# from PyPI. If it does not match your driver, install torch FIRST from the
+# official index, then run this file. Example for CUDA 12.1:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# (Then `pip install -r requirements.txt` will skip re-installing torch.)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core: numerics, deep learning, data ──────────────────────────────────────
+torch>=2.2,<3.0            # models, training, CUDA
+numpy>=1.26,<2.1          # arrays (kept <2.1 for broad torch/pandas compat)
+pandas>=2.0               # results CSV, all_results handling
+scipy>=1.11               # sparse ops / scientific utilities
+
+# ── Progress / UX ────────────────────────────────────────────────────────────
+tqdm>=4.66               # training progress bars
+
+# ── Plotting / figures (visualise_results, seaborn styling) ──────────────────
+matplotlib>=3.8
+seaborn>=0.13
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OPTIONAL — only needed for specific components. Uncomment as required.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# LPBERT (text-augmented transformer baseline). Only needed to run LPBERT.
+# The exact version matters: an incompatible torch/transformers pairing was the
+# source of the CUBLAS_STATUS_EXECUTION_FAILED crash. Pin a version known to work
+# with your installed torch, then run LPBERT in isolation.
+# transformers>=4.40,<5.0
+
+# Real robotics datasets (ORO / KnowledgeCore / DSceneKG) — RDF/OWL/TTL parsing.
+# Only needed when converting the real robotics graphs (robotics_data_prep.py,
+# and the RDF branch of kg_datasets.py).
+# rdflib>=7.0
+
+# Downloading n-ary datasets (WD50K auto-download in nary_datasets.py) uses the
+# stdlib (urllib), so no extra package is required. `requests` is only imported
+# inside the agentic NVIDIA NIM path as a fallback; uncomment if you run that.
+# requests>=2.31

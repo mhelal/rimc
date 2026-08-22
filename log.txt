@@ -1,0 +1,1092 @@
+manal@mhlaptop:/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments$ python run_sweep.py --preset full --datasets umls fb15k_237 wn18rr \
+  --models HYPER2 PolygonE ShrinkE HyperMono HAHE HyperFormer QUAD GRAN \
+           HyTransformer GETD S2S
+======================================================================
+RIMC ISOLATED SWEEP
+  preset   : full
+  models   : 11   datasets: 3
+  seeds    : 5   timeout/exp: 18000s   retries: 2
+  results  : /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/results/all_results.csv
+======================================================================
+
+[1/33] HYPER2 on umls (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['umls']
+[Resume] Loaded 130 existing results (merged from 1 source(s))
+
+[Dataset] Loading umls...
+[umls] Loading from disk...
+[Dataset] umls: 135 entities, 46 relations, 5216 train triples
+
+  Dataset Split Check:
+    Train: 5216 triples
+    Valid: 652 triples
+    Test: 661 triples
+     No overlaps detected
+    Entities in triples: 135 / 135
+    Relations in triples: 46 / 46
+
+============================================================
+Model: HYPER2 | Dataset: umls
+============================================================
+
+[1/5] HYPER2 on umls (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3301 | Val MRR: 0.4505
+    Epoch  40 | Loss: 1.2797 | Val MRR: 0.6327
+    Epoch  60 | Loss: 1.2617 | Val MRR: 0.5950
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on umls:
+    MRR=0.6581 | Hits@1=0.5688 | Hits@10=0.7882 | Train=77.0s | Infer=1.98ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] HYPER2 on umls (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3307 | Val MRR: 0.4608
+    Epoch  40 | Loss: 1.2766 | Val MRR: 0.6508
+    Epoch  60 | Loss: 1.2607 | Val MRR: 0.5681
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on umls:
+    MRR=0.6464 | Hits@1=0.5552 | Hits@10=0.7837 | Train=84.2s | Infer=1.98ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] HYPER2 on umls (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3332 | Val MRR: 0.5132
+    Epoch  40 | Loss: 1.2771 | Val MRR: 0.6384
+    Epoch  60 | Loss: 1.2627 | Val MRR: 0.5850
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on umls:
+    MRR=0.6357 | Hits@1=0.5340 | Hits@10=0.7973 | Train=88.2s | Infer=2.16ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] HYPER2 on umls (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3319 | Val MRR: 0.4818
+    Epoch  40 | Loss: 1.2770 | Val MRR: 0.6246
+    Epoch  60 | Loss: 1.2618 | Val MRR: 0.5896
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on umls:
+    MRR=0.6374 | Hits@1=0.5401 | Hits@10=0.7927 | Train=77.9s | Infer=1.91ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] HYPER2 on umls (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3330 | Val MRR: 0.4342
+    Epoch  40 | Loss: 1.2786 | Val MRR: 0.6296
+    Epoch  60 | Loss: 1.2625 | Val MRR: 0.5934
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on umls:
+    MRR=0.6390 | Hits@1=0.5416 | Hits@10=0.7943 | Train=78.0s | Infer=1.91ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 0.12 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 7.0 min
+
+[2/33] HYPER2 on fb15k_237 (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 135 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: HYPER2 | Dataset: fb15k_237
+============================================================
+
+[1/5] HYPER2 on fb15k_237 (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3107 | Val MRR: 0.1494
+    Epoch  40 | Loss: 1.2978 | Val MRR: 0.1358
+    Early stopping at epoch 40.
+
+  Results for HYPER2 on fb15k_237:
+    MRR=0.1493 | Hits@1=0.0886 | Hits@10=0.2743 | Train=2619.7s | Infer=4.22ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] HYPER2 on fb15k_237 (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3115 | Val MRR: 0.1431
+    Epoch  40 | Loss: 1.2979 | Val MRR: 0.1575
+    Epoch  60 | Loss: 1.2898 | Val MRR: 0.1502
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on fb15k_237:
+    MRR=0.1535 | Hits@1=0.0922 | Hits@10=0.2778 | Train=3922.9s | Infer=4.27ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] HYPER2 on fb15k_237 (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3092 | Val MRR: 0.1291
+    Epoch  40 | Loss: 1.2970 | Val MRR: 0.1369
+    Epoch  60 | Loss: 1.2902 | Val MRR: 0.1468
+    Epoch  80 | Loss: 1.2801 | Val MRR: 0.1405
+    Early stopping at epoch 80.
+
+  Results for HYPER2 on fb15k_237:
+    MRR=0.1470 | Hits@1=0.0891 | Hits@10=0.2723 | Train=5281.1s | Infer=4.32ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] HYPER2 on fb15k_237 (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3113 | Val MRR: 0.1344
+    Epoch  40 | Loss: 1.2976 | Val MRR: 0.1395
+    Epoch  60 | Loss: 1.2884 | Val MRR: 0.1273
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on fb15k_237:
+    MRR=0.1398 | Hits@1=0.0820 | Hits@10=0.2651 | Train=3929.3s | Infer=4.10ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] HYPER2 on fb15k_237 (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3083 | Val MRR: 0.1414
+    -> timeout in 307.6 min
+
+[2/33] HYPER2 on fb15k_237 (attempt 2/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 139 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: HYPER2 | Dataset: fb15k_237
+============================================================
+
+[1/5] HYPER2 on fb15k_237 (seed 0)
+  Skipping (already completed)
+
+[2/5] HYPER2 on fb15k_237 (seed 1)
+  Skipping (already completed)
+
+[3/5] HYPER2 on fb15k_237 (seed 2)
+  Skipping (already completed)
+
+[4/5] HYPER2 on fb15k_237 (seed 3)
+  Skipping (already completed)
+
+[5/5] HYPER2 on fb15k_237 (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  [resume] HYPER2 on fb15k_237: continuing from epoch 31 (best Val MRR so far 0.1414)
+    Epoch  40 | Loss: 1.2960 | Val MRR: 0.1377
+    Early stopping at epoch 40.
+
+  Results for HYPER2 on fb15k_237:
+    MRR=0.1430 | Hits@1=0.0817 | Hits@10=0.2705 | Train=2635.9s | Infer=3.85ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 0.21 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 12.9 min
+
+[3/33] HYPER2 on wn18rr (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['wn18rr']
+[Resume] Loaded 140 existing results (merged from 2 source(s))
+
+[Dataset] Loading wn18rr...
+[wn18rr] Loading from disk...
+[Dataset] wn18rr: 40559 entities, 11 relations, 86835 train triples
+
+  Dataset Split Check:
+    Train: 86835 triples
+    Valid: 2824 triples
+    Test: 2924 triples
+     No overlaps detected
+    Entities in triples: 40559 / 40559
+    Relations in triples: 11 / 11
+
+============================================================
+Model: HYPER2 | Dataset: wn18rr
+============================================================
+
+[1/5] HYPER2 on wn18rr (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.2669 | Val MRR: 0.0267
+    Epoch  40 | Loss: 1.2633 | Val MRR: 0.0279
+    Epoch  60 | Loss: 1.2615 | Val MRR: 0.0303
+    Epoch  80 | Loss: 1.2602 | Val MRR: 0.0285
+    Early stopping at epoch 80.
+
+  Results for HYPER2 on wn18rr:
+    MRR=0.0306 | Hits@1=0.0174 | Hits@10=0.0537 | Train=1687.4s | Infer=6.12ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] HYPER2 on wn18rr (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.2671 | Val MRR: 0.0279
+    Epoch  40 | Loss: 1.2636 | Val MRR: 0.0247
+    Early stopping at epoch 40.
+
+  Results for HYPER2 on wn18rr:
+    MRR=0.0290 | Hits@1=0.0144 | Hits@10=0.0578 | Train=827.6s | Infer=6.28ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] HYPER2 on wn18rr (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.2670 | Val MRR: 0.0245
+    Epoch  40 | Loss: 1.2632 | Val MRR: 0.0272
+    Epoch  60 | Loss: 1.2610 | Val MRR: 0.0245
+    Early stopping at epoch 60.
+
+  Results for HYPER2 on wn18rr:
+    MRR=0.0300 | Hits@1=0.0150 | Hits@10=0.0568 | Train=1242.2s | Infer=6.06ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] HYPER2 on wn18rr (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.2672 | Val MRR: 0.0271
+    Epoch  40 | Loss: 1.2632 | Val MRR: 0.0252
+    Early stopping at epoch 40.
+
+  Results for HYPER2 on wn18rr:
+    MRR=0.0370 | Hits@1=0.0209 | Hits@10=0.0725 | Train=830.9s | Infer=5.62ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] HYPER2 on wn18rr (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training HYPER2 on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.2681 | Val MRR: 0.0304
+    Epoch  40 | Loss: 1.2639 | Val MRR: 0.0268
+    Early stopping at epoch 40.
+
+  Results for HYPER2 on wn18rr:
+    MRR=0.0352 | Hits@1=0.0226 | Hits@10=0.0568 | Train=839.3s | Infer=5.90ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 1.53 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 92.1 min
+
+[4/33] PolygonE on umls (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['umls']
+[Resume] Loaded 145 existing results (merged from 2 source(s))
+
+[Dataset] Loading umls...
+[umls] Loading from disk...
+[Dataset] umls: 135 entities, 46 relations, 5216 train triples
+
+  Dataset Split Check:
+    Train: 5216 triples
+    Valid: 652 triples
+    Test: 661 triples
+     No overlaps detected
+    Entities in triples: 135 / 135
+    Relations in triples: 46 / 46
+
+============================================================
+Model: PolygonE | Dataset: umls
+============================================================
+
+[1/5] PolygonE on umls (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3029 | Val MRR: 0.2566
+    Epoch  40 | Loss: 1.2366 | Val MRR: 0.2216
+    Early stopping at epoch 40.
+
+  Results for PolygonE on umls:
+    MRR=0.2720 | Hits@1=0.1029 | Hits@10=0.6188 | Train=118.4s | Infer=2.08ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] PolygonE on umls (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3022 | Val MRR: 0.2946
+    Epoch  40 | Loss: 1.2357 | Val MRR: 0.2379
+    Early stopping at epoch 40.
+
+  Results for PolygonE on umls:
+    MRR=0.3109 | Hits@1=0.1467 | Hits@10=0.6082 | Train=132.8s | Infer=2.11ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] PolygonE on umls (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3040 | Val MRR: 0.2680
+    Epoch  40 | Loss: 1.2359 | Val MRR: 0.2282
+    Early stopping at epoch 40.
+
+  Results for PolygonE on umls:
+    MRR=0.2650 | Hits@1=0.1044 | Hits@10=0.5598 | Train=129.3s | Infer=1.96ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] PolygonE on umls (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3041 | Val MRR: 0.2628
+    Epoch  40 | Loss: 1.2354 | Val MRR: 0.2324
+    Early stopping at epoch 40.
+
+  Results for PolygonE on umls:
+    MRR=0.2730 | Hits@1=0.1089 | Hits@10=0.5840 | Train=125.8s | Infer=2.01ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] PolygonE on umls (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 1.3011 | Val MRR: 0.2487
+    Epoch  40 | Loss: 1.2342 | Val MRR: 0.2204
+    Early stopping at epoch 40.
+
+  Results for PolygonE on umls:
+    MRR=0.2493 | Hits@1=0.0908 | Hits@10=0.5507 | Train=123.9s | Infer=2.13ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 0.18 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 10.7 min
+
+[5/33] PolygonE on fb15k_237 (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 150 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: PolygonE | Dataset: fb15k_237
+============================================================
+
+[1/5] PolygonE on fb15k_237 (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.0756 | Val MRR: 0.0197
+    Epoch  40 | Loss: 1.0744 | Val MRR: 0.0200
+    Epoch  60 | Loss: 1.0738 | Val MRR: 0.0214
+    Epoch  80 | Loss: 1.0730 | Val MRR: 0.0229
+    Epoch 100 | Loss: 1.0723 | Val MRR: 0.0221
+    Early stopping at epoch 100.
+
+  Results for PolygonE on fb15k_237:
+    MRR=0.0216 | Hits@1=0.0081 | Hits@10=0.0415 | Train=17976.7s | Infer=21.80ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] PolygonE on fb15k_237 (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    -> timeout in 310.1 min
+
+[5/33] PolygonE on fb15k_237 (attempt 2/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 151 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: PolygonE | Dataset: fb15k_237
+============================================================
+
+[1/5] PolygonE on fb15k_237 (seed 0)
+  Skipping (already completed)
+
+[2/5] PolygonE on fb15k_237 (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.0754 | Val MRR: 0.0209
+    Epoch  40 | Loss: 1.0743 | Val MRR: 0.0195
+    Early stopping at epoch 40.
+
+  Results for PolygonE on fb15k_237:
+    MRR=0.0203 | Hits@1=0.0068 | Hits@10=0.0386 | Train=7089.5s | Infer=21.46ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] PolygonE on fb15k_237 (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.0753 | Val MRR: 0.0195
+    Epoch  40 | Loss: 1.0741 | Val MRR: 0.0209
+    Epoch  60 | Loss: 1.0734 | Val MRR: 0.0206
+    Early stopping at epoch 60.
+
+  Results for PolygonE on fb15k_237:
+    MRR=0.0191 | Hits@1=0.0055 | Hits@10=0.0382 | Train=10500.0s | Infer=21.61ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] PolygonE on fb15k_237 (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    -> timeout in 310.5 min
+
+[5/33] PolygonE on fb15k_237 (attempt 3/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 153 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: PolygonE | Dataset: fb15k_237
+============================================================
+
+[1/5] PolygonE on fb15k_237 (seed 0)
+  Skipping (already completed)
+
+[2/5] PolygonE on fb15k_237 (seed 1)
+  Skipping (already completed)
+
+[3/5] PolygonE on fb15k_237 (seed 2)
+  Skipping (already completed)
+
+[4/5] PolygonE on fb15k_237 (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+  [ERROR] PolygonE on fb15k_237 (seed 3): Parent directory /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/checkpoints does not exist.
+Traceback (most recent call last):
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_experiments.py", line 832, in run_full_pipeline
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_experiments.py", line 608, in run_single_experiment
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/evaluation/trainer.py", line 922, in train_and_evaluate
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/evaluation/trainer.py", line 851, in _save_checkpoint
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 849, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 716, in _open_zipfile_writer
+    return container(name_or_buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 687, in __init__
+    super().__init__(torch._C.PyTorchFileWriter(self.name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Parent directory /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/checkpoints does not exist.
+
+[5/5] PolygonE on fb15k_237 (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+  [ERROR] PolygonE on fb15k_237 (seed 4): Parent directory /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/checkpoints does not exist.
+Traceback (most recent call last):
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_experiments.py", line 832, in run_full_pipeline
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_experiments.py", line 608, in run_single_experiment
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/evaluation/trainer.py", line 922, in train_and_evaluate
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/evaluation/trainer.py", line 851, in _save_checkpoint
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 849, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 716, in _open_zipfile_writer
+    return container(name_or_buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/serialization.py", line 687, in __init__
+    super().__init__(torch._C.PyTorchFileWriter(self.name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Parent directory /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/checkpoints does not exist.
+
+[Pipeline] Completed in 0.83 hours
+
+[Figures] Skipped (--skip_figures set).
+Exception ignored in atexit callback: <function dump_compile_times at 0x7bf8285d5da0>
+Traceback (most recent call last):
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/_dynamo/utils.py", line 399, in dump_compile_times
+    log.info(compile_times(repr="str", aggregate=True))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/_dynamo/utils.py", line 385, in compile_times
+    out += tabulate(rows, headers=("Function", "Runtimes (s)"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manal/.local/lib/python3.12/site-packages/torch/_dynamo/utils.py", line 148, in tabulate
+    import tabulate
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1528, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1502, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1605, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1648, in _fill_cache
+OSError: [Errno 19] No such device: '/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments'
+    -> ok in 50.2 min
+Traceback (most recent call last):
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_sweep.py", line 371, in <module>
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_sweep.py", line 323, in main
+  File "/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/run_sweep.py", line 186, in load_completed
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 19] No such device: '/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/results/all_results.csv'
+manal@mhlaptop:/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments$ sudo mount -t drvfs G: /mnt/g
+[sudo] password for manal:
+manal@mhlaptop:/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments$ cd /mnt/g/My\ Drive/Colab\ Notebooks/rimc_experiments/rimc_experiments/
+manal@mhlaptop:/mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments$ python run_sweep.py --preset full --datasets umls fb15k_237 wn18rr   --models HYPER2 PolygonE ShrinkE HyperMono HAHE HyperFormer QUAD GRAN            HyTransformer GETD S2S
+======================================================================
+RIMC ISOLATED SWEEP
+  preset   : full
+  models   : 11   datasets: 3
+  seeds    : 5   timeout/exp: 18000s   retries: 2
+  results  : /mnt/g/My Drive/Colab Notebooks/rimc_experiments/rimc_experiments/results/all_results.csv
+======================================================================
+[1/33] HYPER2 on umls: complete, skip
+[2/33] HYPER2 on fb15k_237: complete, skip
+[3/33] HYPER2 on wn18rr: complete, skip
+[4/33] PolygonE on umls: complete, skip
+
+[5/33] PolygonE on fb15k_237 (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 153 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: PolygonE | Dataset: fb15k_237
+============================================================
+
+[1/5] PolygonE on fb15k_237 (seed 0)
+  Skipping (already completed)
+
+[2/5] PolygonE on fb15k_237 (seed 1)
+  Skipping (already completed)
+
+[3/5] PolygonE on fb15k_237 (seed 2)
+  Skipping (already completed)
+
+[4/5] PolygonE on fb15k_237 (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.0754 | Val MRR: 0.0207
+    Epoch  40 | Loss: 1.0738 | Val MRR: 0.0212
+    Epoch  60 | Loss: 1.0730 | Val MRR: 0.0206
+    Early stopping at epoch 60.
+
+  Results for PolygonE on fb15k_237:
+    MRR=0.0191 | Hits@1=0.0058 | Hits@10=0.0387 | Train=10445.8s | Infer=23.87ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] PolygonE on fb15k_237 (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 1.0756 | Val MRR: 0.0196
+    Epoch  40 | Loss: 1.0743 | Val MRR: 0.0203
+    -> timeout in 310.1 min
+
+[5/33] PolygonE on fb15k_237 (attempt 2/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 154 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: PolygonE | Dataset: fb15k_237
+============================================================
+
+[1/5] PolygonE on fb15k_237 (seed 0)
+  Skipping (already completed)
+
+[2/5] PolygonE on fb15k_237 (seed 1)
+  Skipping (already completed)
+
+[3/5] PolygonE on fb15k_237 (seed 2)
+  Skipping (already completed)
+
+[4/5] PolygonE on fb15k_237 (seed 3)
+  Skipping (already completed)
+
+[5/5] PolygonE on fb15k_237 (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  [resume] PolygonE on fb15k_237: continuing from epoch 41 (best Val MRR so far 0.0203)
+    Epoch  60 | Loss: 1.0734 | Val MRR: 0.0202
+    Early stopping at epoch 60.
+
+  Results for PolygonE on fb15k_237:
+    MRR=0.0194 | Hits@1=0.0065 | Hits@10=0.0380 | Train=10132.8s | Infer=21.45ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 1.04 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 62.6 min
+
+[6/33] PolygonE on wn18rr (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['wn18rr']
+[Resume] Loaded 155 existing results (merged from 2 source(s))
+
+[Dataset] Loading wn18rr...
+[wn18rr] Loading from disk...
+[Dataset] wn18rr: 40559 entities, 11 relations, 86835 train triples
+
+  Dataset Split Check:
+    Train: 86835 triples
+    Valid: 2824 triples
+    Test: 2924 triples
+     No overlaps detected
+    Entities in triples: 40559 / 40559
+    Relations in triples: 11 / 11
+
+============================================================
+Model: PolygonE | Dataset: wn18rr
+============================================================
+
+[1/5] PolygonE on wn18rr (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.1650 | Val MRR: 0.0228
+    Epoch  40 | Loss: 1.1614 | Val MRR: 0.0184
+    Early stopping at epoch 40.
+
+  Results for PolygonE on wn18rr:
+    MRR=0.0231 | Hits@1=0.0133 | Hits@10=0.0366 | Train=2209.5s | Infer=53.57ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] PolygonE on wn18rr (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.1651 | Val MRR: 0.0227
+    Epoch  40 | Loss: 1.1617 | Val MRR: 0.0190
+    Early stopping at epoch 40.
+
+  Results for PolygonE on wn18rr:
+    MRR=0.0199 | Hits@1=0.0106 | Hits@10=0.0321 | Train=2215.9s | Infer=54.27ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] PolygonE on wn18rr (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.1652 | Val MRR: 0.0202
+    Epoch  40 | Loss: 1.1618 | Val MRR: 0.0176
+    Early stopping at epoch 40.
+
+  Results for PolygonE on wn18rr:
+    MRR=0.0179 | Hits@1=0.0092 | Hits@10=0.0298 | Train=2193.9s | Infer=53.62ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] PolygonE on wn18rr (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.1654 | Val MRR: 0.0194
+    Epoch  40 | Loss: 1.1621 | Val MRR: 0.0186
+    Early stopping at epoch 40.
+
+  Results for PolygonE on wn18rr:
+    MRR=0.0181 | Hits@1=0.0085 | Hits@10=0.0315 | Train=2224.2s | Infer=53.23ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] PolygonE on wn18rr (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training PolygonE on wn18rr | device=cuda | dim=100
+    Epoch  20 | Loss: 1.1647 | Val MRR: 0.0177
+    Epoch  40 | Loss: 1.1616 | Val MRR: 0.0175
+    Early stopping at epoch 40.
+
+  Results for PolygonE on wn18rr:
+    MRR=0.0222 | Hits@1=0.0133 | Hits@10=0.0328 | Train=2230.6s | Infer=53.87ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 3.30 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 197.9 min
+
+[7/33] ShrinkE on umls (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['umls']
+[Resume] Loaded 160 existing results (merged from 2 source(s))
+
+[Dataset] Loading umls...
+[umls] Loading from disk...
+[Dataset] umls: 135 entities, 46 relations, 5216 train triples
+
+  Dataset Split Check:
+    Train: 5216 triples
+    Valid: 652 triples
+    Test: 661 triples
+     No overlaps detected
+    Entities in triples: 135 / 135
+    Relations in triples: 46 / 46
+
+============================================================
+Model: ShrinkE | Dataset: umls
+============================================================
+
+[1/5] ShrinkE on umls (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 3.4742 | Val MRR: 0.1987
+    Epoch  40 | Loss: 3.0856 | Val MRR: 0.1939
+    Early stopping at epoch 40.
+
+  Results for ShrinkE on umls:
+    MRR=0.1915 | Hits@1=0.0696 | Hits@10=0.4327 | Train=33.3s | Infer=2.15ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] ShrinkE on umls (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 3.4711 | Val MRR: 0.2333
+    Epoch  40 | Loss: 3.0815 | Val MRR: 0.1216
+    Early stopping at epoch 40.
+
+  Results for ShrinkE on umls:
+    MRR=0.2320 | Hits@1=0.1362 | Hits@10=0.4175 | Train=35.3s | Infer=2.11ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] ShrinkE on umls (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 3.4726 | Val MRR: 0.1901
+    Epoch  40 | Loss: 3.0831 | Val MRR: 0.1384
+    Early stopping at epoch 40.
+
+  Results for ShrinkE on umls:
+    MRR=0.1900 | Hits@1=0.0756 | Hits@10=0.4433 | Train=33.3s | Infer=2.16ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] ShrinkE on umls (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 3.4736 | Val MRR: 0.1693
+    Epoch  40 | Loss: 3.0834 | Val MRR: 0.1627
+    Early stopping at epoch 40.
+
+  Results for ShrinkE on umls:
+    MRR=0.1771 | Hits@1=0.0651 | Hits@10=0.4175 | Train=34.1s | Infer=2.01ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[5/5] ShrinkE on umls (seed 4)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on umls | device=cuda | dim=100
+    Epoch  20 | Loss: 3.4751 | Val MRR: 0.1389
+    Epoch  40 | Loss: 3.0855 | Val MRR: 0.1433
+    Epoch  60 | Loss: 2.7690 | Val MRR: 0.1631
+    Epoch  80 | Loss: 2.5134 | Val MRR: 0.1215
+    Early stopping at epoch 80.
+
+  Results for ShrinkE on umls:
+    MRR=0.1782 | Hits@1=0.0741 | Hits@10=0.4070 | Train=66.1s | Infer=2.01ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[Pipeline] Completed in 0.06 hours
+
+[Figures] Skipped (--skip_figures set).
+    -> ok in 3.6 min
+
+[8/33] ShrinkE on fb15k_237 (attempt 1/3)
+
+======================================================================
+RIMC JOURNAL: KNOWLEDGE GRAPH LINK PREDICTION FOR ROBOTICS
+Tensor Methods vs. GNNs vs. Transformers — Full Experiment Pipeline
+======================================================================
+
+[Config] Mode: FULL | Epochs: 200 | Dim: 100 | Device: auto
+[Config] Models: 1 models
+[Config] Datasets: ['fb15k_237']
+[Resume] Loaded 165 existing results (merged from 2 source(s))
+
+[Dataset] Loading fb15k_237...
+[fb15k_237] Loading from disk...
+[Dataset] fb15k_237: 14505 entities, 237 relations, 272115 train triples
+
+  Dataset Split Check:
+    Train: 272115 triples
+    Valid: 17526 triples
+    Test: 20438 triples
+     No overlaps detected
+    Entities in triples: 14505 / 14505
+    Relations in triples: 237 / 237
+
+============================================================
+Model: ShrinkE | Dataset: fb15k_237
+============================================================
+
+[1/5] ShrinkE on fb15k_237 (seed 0)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 2.9194 | Val MRR: 0.0167
+    Epoch  40 | Loss: 2.9194 | Val MRR: 0.0156
+    Early stopping at epoch 40.
+
+  Results for ShrinkE on fb15k_237:
+    MRR=0.0164 | Hits@1=0.0041 | Hits@10=0.0351 | Train=1621.6s | Infer=2.87ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[2/5] ShrinkE on fb15k_237 (seed 1)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 2.9194 | Val MRR: 0.0153
+    Epoch  40 | Loss: 2.9193 | Val MRR: 0.0163
+    Epoch  60 | Loss: 2.9194 | Val MRR: 0.0161
+    Early stopping at epoch 60.
+
+  Results for ShrinkE on fb15k_237:
+    MRR=0.0155 | Hits@1=0.0037 | Hits@10=0.0328 | Train=2422.3s | Infer=2.74ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[3/5] ShrinkE on fb15k_237 (seed 2)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 2.9194 | Val MRR: 0.0160
+    Epoch  40 | Loss: 2.9194 | Val MRR: 0.0166
+    Epoch  60 | Loss: 2.9195 | Val MRR: 0.0176
+    Epoch  80 | Loss: 2.9195 | Val MRR: 0.0149
+    Early stopping at epoch 80.
+
+  Results for ShrinkE on fb15k_237:
+    MRR=0.0181 | Hits@1=0.0056 | Hits@10=0.0379 | Train=3243.9s | Infer=2.68ms
+  [mirror] Drive copy skipped (non-fatal): [Errno 1] Operation not permitted
+  Saved to /tmp/rimc_local/all_results.csv (+mirror)
+
+[4/5] ShrinkE on fb15k_237 (seed 3)
+  GPU Memory: 12.88GB free / 12.88GB total
+
+  Training ShrinkE on fb15k_237 | device=cuda | dim=100
+    Epoch  20 | Loss: 2.9194 | Val MRR: 0.0152
+    Epoch  40 | Loss: 2.9194 | Val MRR: 0.0165
